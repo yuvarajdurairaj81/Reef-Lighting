@@ -12,6 +12,8 @@ A multi-tenant web platform for configuring, monitoring and remotely controlling
 
 ---
 
+
+
 ## Table of contents
 
 1. [What's in this release](#1-whats-in-this-release)
@@ -724,3 +726,17 @@ Migrations run automatically. Take a database snapshot before releases that cont
 - MFA has no recovery codes yet; an admin has to reset it.
 - The voice assistant is a typed preview with a rule-based parser. It integrates with no voice platform yet.
 - `frontend/src/domain/channels.ts` duplicates the backend constants for instant UI feedback. Unit tests on both sides pin the spec values. Move them to a shared package if the constants grow.
+
+
+## Techincal Stack 
+Summary
+Layer	Technology
+Language	    TypeScript 5.9 throughout, in one npm workspaces monorepo (backend + frontend), Node 20+ (Docker uses Node 22)
+Frontend	    React 19, Vite 5, Tailwind CSS 3, React Router 6, Recharts, lucide-react icons
+Backend	      Node.js + Express 4 REST API, Zod validation, Pino logging, Swagger docs
+Database	    PostgreSQL 16 through the Prisma 6 ORM
+Auth	        JWT + rotating refresh cookie, TOTP 2FA, passkeys / Face ID (WebAuthn)
+Email	        Nodemailer over SMTP (Mailpit in development)
+IoT	          A DeviceAdapter interface with a simulator; BLE, Wi-Fi and MQTT are placeholders
+Containers	  Docker Compose with Postgres, Mailpit, backend, frontend (nginx) and an optional Mosquitto MQTT broker
+CI/CD	GitHub  Actions: typecheck, unit tests, integration tests against Postgres, build, Playwright E2E
